@@ -1,0 +1,74 @@
+{
+  "name": "pi-web-quick-reply",
+  "version": "0.1.0",
+  "description": "One-click replies for pi and PI WEB: the agent offers exact replies, such as an approval phrase, and PI WEB shows them as buttons that send the reply as your own message.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "extension",
+    "pi-web",
+    "pi-web-plugin",
+    "quick-reply"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ivanwuyifan/pi-web-quick-reply.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ivanwuyifan/pi-web-quick-reply/issues"
+  },
+  "homepage": "https://github.com/Ivanwuyifan/pi-web-quick-reply#readme",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "pi": {
+    "extensions": [
+      "./src/extension.ts"
+    ]
+  },
+  "piWeb": {
+    "plugins": [
+      {
+        "id": "quick-reply",
+        "browserRoot": "dist/browser",
+        "module": "dist/browser/pi-web-plugin.js"
+      }
+    ]
+  },
+  "files": [
+    "src",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:host": "node scripts/host-smoke.mjs",
+    "check:dist": "npm run build && git diff --exit-code -- dist && test -z \"$(git status --porcelain -- dist)\"",
+    "check": "npm run typecheck && npm test && npm run check:host && npm run check:dist"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": ">=1.0.0",
+    "@earendil-works/pi-tui": ">=1.0.0",
+    "@sinclair/typebox": "*"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "1.5.2",
+    "@earendil-works/pi-tui": "1.5.2",
+    "@gang-of-beads/pi-web-plugin-api": "0.1.0-alpha.11",
+    "@sinclair/typebox": "0.34.52",
+    "@types/node": "22.19.0",
+    "esbuild": "0.28.2",
+    "lit": "3.3.3",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}
